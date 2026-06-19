@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dunia Belajar Seru! 🌈</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #fff0f8;
+  }
+
+  /* Animated sky background */
+  .bg-sky {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, #c9f0ff 0%, #ffe8f5 55%, #fff4c2 100%);
+    z-index: 0;
+  }
+
+  /* Floating clouds */
+  .cloud {
+    position: fixed;
+    border-radius: 50px;
+    background: rgba(255,255,255,0.85);
+    animation: floatCloud linear infinite;
+    z-index: 1;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: rgba(255,255,255,0.85);
+    border-radius: 50%;
+  }
+  .c1 { width:120px; height:40px; top:8%; animation-duration:28s; animation-delay:0s; }
+  .c1::before { width:60px; height:60px; top:-30px; left:15px; }
+  .c1::after  { width:40px; height:40px; top:-20px; left:55px; }
+  .c2 { width:90px;  height:30px; top:18%; animation-duration:22s; animation-delay:-8s; }
+  .c2::before { width:45px; height:45px; top:-22px; left:10px; }
+  .c2::after  { width:30px; height:30px; top:-15px; left:40px; }
+  .c3 { width:150px; height:50px; top:5%;  animation-duration:35s; animation-delay:-15s; }
+  .c3::before { width:70px; height:70px; top:-35px; left:20px; }
+  .c3::after  { width:50px; height:50px; top:-25px; left:70px; }
+  @keyframes floatCloud {
+    from { transform: translateX(-220px); }
+    to   { transform: translateX(110vw); }
+  }
+
+  /* Stars / sparkles */
+  .sparkle {
+    position: fixed;
+    border-radius: 50%;
+    animation: twinkle 2s ease-in-out infinite alternate;
+    z-index: 1;
+    pointer-events: none;
+  }
+  @keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to   { opacity: 1;  transform: scale(1.3); }
+  }
+
+  /* Bouncing emojis */
+  .emoji-float {
+    position: fixed;
+    font-size: 2.2rem;
+    animation: floatUp 6s ease-in-out infinite alternate;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0)   rotate(0deg); }
+    50%  { transform: translateY(-30px) rotate(10deg); }
+    100% { transform: translateY(5px)  rotate(-8deg); }
+  }
+
+  /* Main content */
+  .content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px 60px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: popIn .7s cubic-bezier(.36,1.56,.64,1) both;
+  }
+  @keyframes popIn {
+    from { opacity:0; transform:scale(0.4); }
+    to   { opacity:1; transform:scale(1); }
+  }
+  .header-emoji { font-size: 4rem; display:block; margin-bottom:8px; animation: bounce 1.2s ease-in-out infinite alternate; }
+  @keyframes bounce { from { transform:translateY(0); } to { transform:translateY(-14px); } }
+
+  .title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    background: linear-gradient(135deg, #ff6b9d, #f7971e, #21d4fd, #8e44ad);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradShift 4s ease infinite;
+    line-height: 1.15;
+    text-shadow: none;
+  }
+  @keyframes gradShift {
+    0%   { background-position:0% 50%; }
+    50%  { background-position:100% 50%; }
+    100% { background-position:0% 50%; }
+  }
+  .subtitle {
+    font-size: 1.1rem;
+    color: #8b5e8b;
+    font-weight: 700;
+    margin-top: 8px;
+    letter-spacing: .5px;
+  }
+
+  /* Music player card */
+  .music-card {
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 18px 28px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 8px 32px rgba(255,107,157,.18);
+    border: 2.5px solid #ffd6ef;
+    animation: popIn .8s .2s cubic-bezier(.36,1.56,.64,1) both;
+    max-width: 480px;
+    width: 100%;
+  }
+  .music-icon {
+    font-size: 2.4rem;
+    animation: spin 3s linear infinite;
+    display: inline-block;
+  }
+  @keyframes spin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+  .music-icon.paused { animation-play-state: paused; }
+
+  .music-info { flex:1; }
+  .music-title { font-family:'Fredoka One',cursive; font-size:1.1rem; color:#d63384; }
+  .music-sub   { font-size:.82rem; color:#a07090; }
+
+  .play-btn {
+    background: linear-gradient(135deg, #ff6b9d, #f7971e);
+    border: none;
+    border-radius: 50%;
+    width: 52px; height: 52px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #fff;
+    display: flex; align-items:center; justify-content:center;
+    box-shadow: 0 4px 16px rgba(255,107,157,.4);
+    transition: transform .15s, box-shadow .15s;
+    flex-shrink: 0;
+  }
+  .play-btn:hover { transform:scale(1.1); box-shadow:0 6px 24px rgba(255,107,157,.6); }
+  .play-btn:active { transform:scale(.95); }
+
+  /* Volume */
+  .vol-wrap { display:flex; align-items:center; gap:8px; }
+  .vol-wrap span { font-size:1.2rem; }
+  input[type=range] {
+    -webkit-appearance:none; width:80px; height:6px;
+    border-radius:3px; background:#ffd6ef; outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance:none; width:16px; height:16px;
+    border-radius:50%; background:#ff6b9d; cursor:pointer;
+  }
+
+  /* Big CTA button */
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #a78bfa, #ec4899, #f97316);
+    background-size: 200% 200%;
+    animation: gradShift 3s ease infinite, popIn .9s .4s cubic-bezier(.36,1.56,.64,1) both;
+    color: #fff;
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.2rem, 4vw, 1.7rem);
+    padding: 20px 42px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 10px 36px rgba(236,72,153,.38);
+    transition: transform .18s, box-shadow .18s;
+    margin-bottom: 36px;
+    letter-spacing: .5px;
+  }
+  .cta-btn:hover { transform:translateY(-5px) scale(1.04); box-shadow:0 16px 48px rgba(236,72,153,.5); }
+  .cta-btn:active { transform:scale(.97); }
+  .cta-emoji { font-size:1.6rem; display:inline-block; animation:bounce 1s ease-in-out infinite alternate; }
+
+  /* Feature cards */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 20px;
+    max-width: 860px;
+    width: 100%;
+    margin-bottom: 40px;
+  }
+  .card {
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(8px);
+    border-radius: 22px;
+    padding: 26px 20px 22px;
+    text-align: center;
+    box-shadow: 0 6px 24px rgba(0,0,0,.08);
+    border: 2px solid transparent;
+    transition: transform .22s, box-shadow .22s, border-color .22s;
+    animation: popIn 1s cubic-bezier(.36,1.56,.64,1) both;
+    cursor: default;
+  }
+  .card:nth-child(1) { animation-delay:.1s; border-color:#ffd6ef; }
+  .card:nth-child(2) { animation-delay:.2s; border-color:#d1fae5; }
+  .card:nth-child(3) { animation-delay:.3s; border-color:#ddd6fe; }
+  .card:nth-child(4) { animation-delay:.4s; border-color:#fef3c7; }
+  .card:hover { transform:translateY(-8px) rotate(-1deg); box-shadow:0 16px 40px rgba(0,0,0,.13); }
+  .card-emoji { font-size:3rem; margin-bottom:12px; display:block; }
+  .card-title  { font-family:'Fredoka One',cursive; font-size:1.15rem; color:#5b21b6; margin-bottom:6px; }
+  .card-desc   { font-size:.88rem; color:#7c6b7c; line-height:1.5; }
+
+  /* Rainbow strip */
+  .rainbow-strip {
+    width: 100%; height: 8px;
+    background: linear-gradient(90deg,#ff6b9d,#f7971e,#ffd700,#6ee7b7,#60a5fa,#a78bfa);
+    border-radius: 4px;
+    margin-bottom: 36px;
+    animation: rainbowShift 3s linear infinite;
+    background-size: 200% 100%;
+  }
+  @keyframes rainbowShift { 0%{background-position:0%} 100%{background-position:200%} }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    font-size:.82rem;
+    color:#b088b0;
+    padding: 20px;
+  }
+
+  /* Note bars animation for music */
+  .note-bar { display:flex; align-items:flex-end; gap:3px; height:24px; }
+  .bar {
+    width:5px; border-radius:3px;
+    background: linear-gradient(#ff6b9d, #f7971e);
+    animation: barDance .6s ease-in-out infinite alternate;
+  }
+  .bar:nth-child(1){height:8px; animation-delay:0s;}
+  .bar:nth-child(2){height:16px;animation-delay:.1s;}
+  .bar:nth-child(3){height:12px;animation-delay:.2s;}
+  .bar:nth-child(4){height:20px;animation-delay:.15s;}
+  .bar:nth-child(5){height:10px;animation-delay:.05s;}
+  @keyframes barDance { from{transform:scaleY(.3);} to{transform:scaleY(1);} }
+  .bar.stopped { animation-play-state:paused; }
+
+  /* Konfeti burst */
+  .konfeti { position:fixed; pointer-events:none; z-index:999; }
+</style>
+</head>
+<body>
+
+<!-- Background sky -->
+<div class="bg-sky"></div>
+
+<!-- Clouds -->
+<div class="cloud c1" style="left:-120px"></div>
+<div class="cloud c2" style="left:-90px"></div>
+<div class="cloud c3" style="left:-150px"></div>
+
+<!-- Sparkles (JS akan generate) -->
+
+<!-- Floating emojis -->
+<div class="emoji-float" style="left:4%;  top:30%; animation-delay:0s;">🌸</div>
+<div class="emoji-float" style="left:90%; top:20%; animation-delay:1s;">⭐</div>
+<div class="emoji-float" style="left:8%;  top:65%; animation-delay:2s;">🦋</div>
+<div class="emoji-float" style="left:85%; top:55%; animation-delay:.5s;">🌈</div>
+<div class="emoji-float" style="left:50%; top:88%; animation-delay:1.5s;">🎈</div>
+<div class="emoji-float" style="left:20%; top:80%; animation-delay:3s;">🌻</div>
+<div class="emoji-float" style="left:75%; top:78%; animation-delay:2.5s;">🦄</div>
+
+<!-- Audio (Web Audio API synthesizer — no external file needed) -->
+
+<div class="content">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="header-emoji">🎨</span>
+    <h1 class="title">Dunia Belajar Seru!</h1>
+    <p class="subtitle">✨ Belajar sambil bermain, seru tiada henti! ✨</p>
+  </div>
+
+  <!-- Music Player -->
+  <div class="music-card">
+    <span class="music-icon" id="discIcon">🎵</span>
+    <div class="music-info">
+      <div class="music-title">🎶 Lagu Ceria Anak</div>
+      <div class="music-sub">Otomatis dimainkan &amp; terus berulang!</div>
+    </div>
+    <div class="note-bar" id="noteBars">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+      <button class="play-btn" id="playBtn" title="Play/Pause">▶</button>
+      <div class="vol-wrap">
+        <span>🔊</span>
+        <input type="range" min="0" max="100" value="60" id="volSlider">
+      </div>
+    </div>
+  </div>
+
+  <!-- Rainbow strip -->
+  <div class="rainbow-strip"></div>
+
+  <!-- CTA Button -->
+  <a href="https://canva.link/zr9yiguex376pda" target="_blank" rel="noopener" class="cta-btn">
+    <span class="cta-emoji">🚀</span>
+    Buka Materi Belajar Seru!
+    <span class="cta-emoji">🎨</span>
+  </a>
+
+  <!-- Feature cards -->
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-emoji">📚</span>
+      <div class="card-title">Belajar Bersama</div>
+      <div class="card-desc">Materi seru yang mudah dipahami oleh anak-anak</div>
+    </div>
+    <div class="card">
+      <span class="card-emoji">🎮</span>
+      <div class="card-title">Main & Belajar</div>
+      <div class="card-desc">Aktivitas interaktif yang menyenangkan setiap hari</div>
+    </div>
+    <div class="card">
+      <span class="card-emoji">🌟</span>
+      <div class="card-title">Jadi Bintang</div>
+      <div class="card-desc">Kumpulkan prestasi dan tunjukkan kehebatanmu!</div>
+    </div>
+    <div class="card">
+      <span class="card-emoji">🎨</span>
+      <div class="card-title">Kreatif & Ekspresif</div>
+      <div class="card-desc">Warnai duniamu dengan kreasi yang tak terbatas</div>
+    </div>
+  </div>
+
+  <!-- Second CTA -->
+  <a href="https://canva.link/zr9yiguex376pda" target="_blank" rel="noopener" class="cta-btn" style="font-size:1.1rem;padding:16px 32px;background:linear-gradient(135deg,#34d399,#3b82f6,#8b5cf6);margin-bottom:20px;">
+    <span>🎯</span> Mulai Belajar Sekarang! <span>✏️</span>
+  </a>
+
+  <div class="footer">
+    Made with 💖 untuk anak-anak Indonesia yang hebat!<br>
+    🌈 Semangat belajar, ya! 🌈
+  </div>
+</div>
+
+<script>
+/* ===== Web Audio Music Engine ===== */
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let ctx, masterGain, playing = false, scheduleId;
+
+/* Happy, simple melody in C major — child-friendly */
+const BPM = 132;
+const BEAT = 60 / BPM;
+
+/* Notes: freq in Hz */
+const N = {
+  C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392.00,A4:440.00,B4:493.88,
+  C5:523.25,D5:587.33,E5:659.25,G5:783.99,A5:880.00,
+  G3:196.00,A3:220.00,B3:246.94,C4b:261.63
+};
+
+/* Melody — "Twinkle Twinkle" feel, loopable */
+const melody = [
+  [N.C4,.5],[N.C4,.5],[N.G4,.5],[N.G4,.5],
+  [N.A4,.5],[N.A4,.5],[N.G4,1],
+  [N.F4,.5],[N.F4,.5],[N.E4,.5],[N.E4,.5],
+  [N.D4,.5],[N.D4,.5],[N.C4,1],
+  [N.G4,.5],[N.G4,.5],[N.F4,.5],[N.F4,.5],
+  [N.E4,.5],[N.E4,.5],[N.D4,1],
+  [N.G4,.5],[N.G4,.5],[N.F4,.5],[N.F4,.5],
+  [N.E4,.5],[N.E4,.5],[N.D4,1],
+  [N.C4,.5],[N.C4,.5],[N.G4,.5],[N.G4,.5],
+  [N.A4,.5],[N.A4,.5],[N.G4,1],
+  [N.F4,.5],[N.F4,.5],[N.E4,.5],[N.E4,.5],
+  [N.D4,.5],[N.D4,.5],[N.C4,1.5],
+  [0,.5]
+];
+
+/* Bass pattern */
+const bass = [
+  [N.C4*.5,.5],[N.G3,.5],[N.G3,.5],[N.G3,.5],
+  [N.A3,.5],[N.A3,.5],[N.C4*.5,1],
+  [N.F4*.5,.5],[N.F4*.5,.5],[N.C4*.5,.5],[N.C4*.5,.5],
+  [N.G3,.5],[N.G3,.5],[N.C4*.5,1],
+];
+
+function initCtx(){
+  if(ctx) return;
+  ctx = new AudioCtx();
+  masterGain = ctx.createGain();
+  masterGain.gain.value = parseFloat(document.getElementById('volSlider').value)/100*.5;
+  masterGain.connect(ctx.destination);
+}
+
+function playNote(freq, startTime, duration, gainVal=0.18, type='sine'){
+  if(!freq) return;
+  const osc = ctx.createOscillator();
+  const g   = ctx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  g.gain.setValueAtTime(0, startTime);
+  g.gain.linearRampToValueAtTime(gainVal, startTime + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.001, startTime + duration * BEAT * 0.9);
+  osc.connect(g); g.connect(masterGain);
+  osc.start(startTime);
+  osc.stop(startTime + duration * BEAT);
+}
+
+function scheduleMelody(startTime){
+  let t = startTime;
+  melody.forEach(([freq, dur])=>{
+    playNote(freq, t, dur, 0.22, 'triangle');
+    t += dur * BEAT;
+  });
+  return t;
+}
+
+function scheduleBass(startTime){
+  let t = startTime;
+  const total = bass.reduce((s,[,d])=>s+d,0);
+  /* repeat bass to cover melody length */
+  const melLen = melody.reduce((s,[,d])=>s+d,0);
+  let covered = 0;
+  while(covered < melLen){
+    bass.forEach(([freq,dur])=>{
+      playNote(freq, t, dur, 0.12, 'sine');
+      t += dur * BEAT;
+    });
+    covered += total;
+  }
+}
+
+let loopEnd = 0;
+function loop(){
+  if(!playing) return;
+  const now = ctx.currentTime;
+  if(now >= loopEnd - 0.3){
+    const start = Math.max(now, loopEnd);
+    scheduleBass(start);
+    loopEnd = scheduleMelody(start);
+  }
+  scheduleId = requestAnimationFrame(loop);
+}
+
+function startMusic(){
+  initCtx();
+  if(ctx.state === 'suspended') ctx.resume();
+  playing = true;
+  loopEnd = 0;
+  loop();
+}
+function stopMusic(){
+  playing = false;
+  if(scheduleId) cancelAnimationFrame(scheduleId);
+}
+
+const playBtn  = document.getElementById('playBtn');
+const discIcon = document.getElementById('discIcon');
+const noteBars = document.getElementById('noteBars');
+const bars     = noteBars.querySelectorAll('.bar');
+
+function setPlayUI(on){
+  playBtn.textContent = on ? '⏸' : '▶';
+  discIcon.classList.toggle('paused', !on);
+  bars.forEach(b => b.classList.toggle('stopped', !on));
+}
+
+playBtn.addEventListener('click', ()=>{
+  if(playing){ stopMusic(); setPlayUI(false); }
+  else        { startMusic(); setPlayUI(true); }
+});
+
+document.getElementById('volSlider').addEventListener('input', e=>{
+  if(masterGain) masterGain.gain.value = e.target.value/100*.5;
+});
+
+/* Auto-start on first user interaction with the page */
+let started = false;
+function autoStart(){
+  if(started) return;
+  started = true;
+  startMusic();
+  setPlayUI(true);
+  document.removeEventListener('click', autoStart);
+  document.removeEventListener('touchstart', autoStart);
+  document.removeEventListener('keydown', autoStart);
+}
+document.addEventListener('click', autoStart);
+document.addEventListener('touchstart', autoStart);
+document.addEventListener('keydown', autoStart);
+
+/* ===== Sparkles ===== */
+const colors = ['#ff6b9d','#f7971e','#ffd700','#6ee7b7','#60a5fa','#a78bfa','#f472b6'];
+for(let i=0;i<18;i++){
+  const s = document.createElement('div');
+  s.className = 'sparkle';
+  const sz = Math.random()*8+5;
+  s.style.cssText = `width:${sz}px;height:${sz}px;background:${colors[i%colors.length]};
+    left:${Math.random()*95}%;top:${Math.random()*90}%;
+    animation-delay:${Math.random()*2}s;animation-duration:${1.5+Math.random()*2}s;
+    opacity:.7;`;
+  document.body.appendChild(s);
+}
+
+/* ===== Confetti on CTA click ===== */
+document.querySelectorAll('.cta-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    for(let i=0;i<30;i++){
+      const c=document.createElement('div');
+      c.className='konfeti';
+      const sz=Math.random()*10+6;
+      const x=btn.getBoundingClientRect().left+Math.random()*btn.offsetWidth;
+      const y=btn.getBoundingClientRect().top;
+      c.style.cssText=`width:${sz}px;height:${sz}px;border-radius:${Math.random()>.5?'50%':'3px'};
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        left:${x}px;top:${y}px;transition:all 1.2s ease-out;`;
+      document.body.appendChild(c);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        c.style.transform=`translate(${(Math.random()-0.5)*200}px,${80+Math.random()*120}px) rotate(${Math.random()*360}deg)`;
+        c.style.opacity='0';
+      }));
+      setTimeout(()=>c.remove(),1400);
+    }
+  });
+});
+</script>
+</body>
+</html>
